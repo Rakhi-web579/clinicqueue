@@ -1,5 +1,5 @@
 alter table patients
-  add column created_by uuid references auth.users(id) on delete set null
+  add column if not exists created_by uuid references auth.users(id) on delete set null
   default auth.uid();
   create or replace function public.is_clinic_staff(_clinic_id uuid)
 returns boolean
@@ -39,6 +39,19 @@ as $$
   where auth_user_id = (select auth.uid())
   limit 1;
 $$;
+drop policy if exists "clinics are readable by everyone" on clinics;
+drop policy if exists "staff can update their clinic" on clinics;
+drop policy if exists "users read their own staff rows" on clinic_staff;
+drop policy if exists "patients: read own, created, or clinic patients" on patients;
+drop policy if exists "patients: create own record" on patients;
+drop policy if exists "patients: receptionists register walk-ins" on patients;
+drop policy if exists "patients: update own record" on patients;
+drop policy if exists "tokens: read own or clinic tokens" on tokens;
+drop policy if exists "tokens: staff update clinic tokens" on tokens;
+drop policy if exists "visits: read own or clinic visits" on visits;
+drop policy if exists "visits: doctors create visits" on visits;
+drop policy if exists "visits: doctors update own visits" on visits;
+
 create policy "clinics are readable by everyone"
   on clinics for select
   to anon, authenticated
