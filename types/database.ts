@@ -101,6 +101,7 @@ export type Database = {
         Row: {
           auth_user_id: string | null
           created_at: string
+          created_by: string | null
           dob: string | null
           gender: string | null
           id: string
@@ -111,6 +112,7 @@ export type Database = {
         Insert: {
           auth_user_id?: string | null
           created_at?: string
+          created_by?: string | null
           dob?: string | null
           gender?: string | null
           id?: string
@@ -120,6 +122,7 @@ export type Database = {
         Update: {
           auth_user_id?: string | null
           created_at?: string
+          created_by?: string | null
           dob?: string | null
           gender?: string | null
           id?: string
@@ -247,7 +250,36 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_token: {
+        Args: {
+          _clinic_id: string
+          _patient_id?: string
+          _slot_time?: string
+          _type?: Database["public"]["Enums"]["token_type"]
+        }
+        Returns: {
+          called_at: string | null
+          clinic_id: string
+          created_at: string
+          id: string
+          patient_id: string
+          slot_time: string | null
+          status: Database["public"]["Enums"]["token_status"]
+          token_date: string
+          token_no: number
+          type: Database["public"]["Enums"]["token_type"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "tokens"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      is_clinic_doctor: { Args: { _clinic_id: string }; Returns: boolean }
+      is_clinic_staff: { Args: { _clinic_id: string }; Returns: boolean }
+      is_receptionist: { Args: Record<PropertyKey, never>; Returns: boolean }
+      my_patient_id: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       staff_role: "receptionist" | "doctor"
