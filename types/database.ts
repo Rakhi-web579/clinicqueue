@@ -276,6 +276,12 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      get_available_slots: {
+        Args: { _clinic_id: string }
+        Returns: {
+          slot: string
+        }[]
+      }
       is_clinic_doctor: { Args: { _clinic_id: string }; Returns: boolean }
       is_clinic_staff: { Args: { _clinic_id: string }; Returns: boolean }
       is_receptionist: { Args: Record<PropertyKey, never>; Returns: boolean }
