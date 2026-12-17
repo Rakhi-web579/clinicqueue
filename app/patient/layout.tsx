@@ -1,3 +1,5 @@
+
+import { connection } from "next/server";
 import { requireRole } from "@/lib/auth/roles";
 import { AppHeader } from "@/components/app-header";
 
@@ -6,6 +8,7 @@ export default async function PatientLayout({
 }: {
   children: React.ReactNode;
 }) {
+  await connection();
   const { user } = await requireRole("patient");
   return (
     <div>
