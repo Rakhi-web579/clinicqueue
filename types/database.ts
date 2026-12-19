@@ -134,10 +134,12 @@ export type Database = {
       tokens: {
         Row: {
           called_at: string | null
+          checked_in_at: string | null
           clinic_id: string
           created_at: string
           id: string
           patient_id: string
+          queue_key: string | null
           slot_time: string | null
           status: Database["public"]["Enums"]["token_status"]
           token_date: string
@@ -147,10 +149,12 @@ export type Database = {
         ComputedFields: never
         Insert: {
           called_at?: string | null
+          checked_in_at?: string | null
           clinic_id: string
           created_at?: string
           id?: string
           patient_id: string
+          queue_key?: never
           slot_time?: string | null
           status?: Database["public"]["Enums"]["token_status"]
           token_date?: string
@@ -159,10 +163,12 @@ export type Database = {
         }
         Update: {
           called_at?: string | null
+          checked_in_at?: string | null
           clinic_id?: string
           created_at?: string
           id?: string
           patient_id?: string
+          queue_key?: never
           slot_time?: string | null
           status?: Database["public"]["Enums"]["token_status"]
           token_date?: string
@@ -259,10 +265,12 @@ export type Database = {
         }
         Returns: {
           called_at: string | null
+          checked_in_at: string | null
           clinic_id: string
           created_at: string
           id: string
           patient_id: string
+          queue_key: string | null
           slot_time: string | null
           status: Database["public"]["Enums"]["token_status"]
           token_date: string
@@ -286,6 +294,29 @@ export type Database = {
       is_clinic_staff: { Args: { _clinic_id: string }; Returns: boolean }
       is_receptionist: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_patient_id: { Args: Record<PropertyKey, never>; Returns: string }
+      reception_update_token: {
+        Args: { _action: string; _token_id: string }
+        Returns: {
+          called_at: string | null
+          checked_in_at: string | null
+          clinic_id: string
+          created_at: string
+          id: string
+          patient_id: string
+          queue_key: string | null
+          slot_time: string | null
+          status: Database["public"]["Enums"]["token_status"]
+          token_date: string
+          token_no: number
+          type: Database["public"]["Enums"]["token_type"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "tokens"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       staff_role: "receptionist" | "doctor"

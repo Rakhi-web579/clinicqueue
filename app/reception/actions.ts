@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/roles";
 import { walkInSchema } from "@/lib/validators/walkin";
-
+import { tokenActionSchema } from "@/lib/validators/token-action";
 export type WalkInState = { error?: string; success?: string };
 
 export async function registerWalkIn(
@@ -65,4 +65,32 @@ export async function registerWalkIn(
 
   revalidatePath("/reception");
   return { success: `Token #${token.token_no} created for ${name}.` };
+}
+export type TokenActionState = { error?: string };
+
+export async function updateToken(
+  _prev: TokenActionState,
+  formData: FormData
+): Promise<TokenActionState> {
+  const parsed = tokenActionSchema.safeParse({
+    tokenId: formData.get("tokenId"),
+    action: formData.get("action"),
+  });
+  if (!parsed.success) return { error: "Invalid request." };
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("reception_update_token", {
+    _token_id: parsed.data.tokenId,
+    _action: parsed.data.action,
+  });
+
+  if (error) {
+    return {
+      error:
+        error.code === "P0001" ? error.message : "Could not update the token.",
+    };
+  }
+
+  revalidatePath("/reception");
+  return {};
 }
