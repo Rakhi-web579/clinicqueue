@@ -5,7 +5,7 @@ import { ConsultControls } from "@/components/consult-controls";
 import { AutoRefresh } from "@/components/auto-refresh";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
+import { BreakToggle } from "@/components/break-toggle";
 // Supabase may type a joined row as an object or as a one-item array
 function one<T>(v: T | T[] | null | undefined): T | null {
   return Array.isArray(v) ? (v[0] ?? null) : (v ?? null);
@@ -38,7 +38,12 @@ function ageFrom(dob: string | null) {
 export default async function DoctorHome() {
   const { user, clinicId } = await requireRole("doctor");
   const supabase = await createClient();
-
+const { data: clinic } = await supabase
+  .from("clinics")
+  .select("queue_paused")
+  .eq("id", clinicId!)
+  .single();
+const paused = clinic?.queue_paused ?? false;
   const today = new Date().toLocaleDateString("en-CA", {
     timeZone: "Asia/Kolkata",
   });
@@ -109,7 +114,7 @@ export default async function DoctorHome() {
   return (
     <div className="space-y-6">
       <AutoRefresh seconds={10} />
-
+<BreakToggle paused={paused} />
       <div className="grid grid-cols-3 gap-3">
         <Card>
           <CardContent className="p-4">
@@ -176,7 +181,15 @@ export default async function DoctorHome() {
               />
             </>
           ) : (
-            <CallNextButton disabled={waitingList.length === 0} />
+          <CallNextButton
+  disabledReason={
+    paused
+      ? "The queue is paused (break)."
+      : waitingList.length === 0
+        ? "Nobody is waiting."
+        : undefined
+  }
+/>
           )}
         </CardContent>
       </Card>

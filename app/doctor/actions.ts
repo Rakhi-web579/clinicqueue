@@ -56,3 +56,24 @@ export async function updateConsult(
   revalidatePath("/doctor");
   return {};
 }
+
+// NEW: start or end the doctor's break
+export async function setBreak(
+  _prev: DoctorState,
+  formData: FormData
+): Promise<DoctorState> {
+  const current = await getCurrentUser();
+  if (!current || current.role !== "doctor" || !current.clinicId) {
+    return { error: "Not allowed." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("doctor_set_break", {
+    _clinic_id: current.clinicId,
+    _paused: formData.get("paused") === "true",
+  });
+  if (error) return { error: friendly(error) };
+
+  revalidatePath("/doctor");
+  return {};
+}

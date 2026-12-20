@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { callNext, type DoctorState } from "@/app/doctor/actions";
 import { Button } from "@/components/ui/button";
 
-export function CallNextButton({ disabled }: { disabled: boolean }) {
+export function CallNextButton({ disabledReason }: { disabledReason?: string }) {
   const [state, formAction, pending] = useActionState<DoctorState, FormData>(
     callNext,
     {}
@@ -12,11 +12,11 @@ export function CallNextButton({ disabled }: { disabled: boolean }) {
 
   return (
     <form action={formAction} className="space-y-2">
-      <Button type="submit" size="lg" disabled={disabled || pending}>
+      <Button type="submit" size="lg" disabled={!!disabledReason || pending}>
         {pending ? "Calling..." : "Call next patient"}
       </Button>
-      {disabled && (
-        <p className="text-sm text-muted-foreground">Nobody is waiting.</p>
+      {disabledReason && (
+        <p className="text-sm text-muted-foreground">{disabledReason}</p>
       )}
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
     </form>
