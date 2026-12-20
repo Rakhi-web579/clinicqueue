@@ -134,6 +134,7 @@ export type Database = {
       tokens: {
         Row: {
           called_at: string | null
+          called_by: string | null
           checked_in_at: string | null
           clinic_id: string
           created_at: string
@@ -149,6 +150,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           called_at?: string | null
+          called_by?: string | null
           checked_in_at?: string | null
           clinic_id: string
           created_at?: string
@@ -163,6 +165,7 @@ export type Database = {
         }
         Update: {
           called_at?: string | null
+          called_by?: string | null
           checked_in_at?: string | null
           clinic_id?: string
           created_at?: string
@@ -265,6 +268,55 @@ export type Database = {
         }
         Returns: {
           called_at: string | null
+          called_by: string | null
+          checked_in_at: string | null
+          clinic_id: string
+          created_at: string
+          id: string
+          patient_id: string
+          queue_key: string | null
+          slot_time: string | null
+          status: Database["public"]["Enums"]["token_status"]
+          token_date: string
+          token_no: number
+          type: Database["public"]["Enums"]["token_type"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "tokens"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      doctor_call_next: {
+        Args: { _clinic_id: string }
+        Returns: {
+          called_at: string | null
+          called_by: string | null
+          checked_in_at: string | null
+          clinic_id: string
+          created_at: string
+          id: string
+          patient_id: string
+          queue_key: string | null
+          slot_time: string | null
+          status: Database["public"]["Enums"]["token_status"]
+          token_date: string
+          token_no: number
+          type: Database["public"]["Enums"]["token_type"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "tokens"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      doctor_update_token: {
+        Args: { _action: string; _notes?: string; _token_id: string }
+        Returns: {
+          called_at: string | null
+          called_by: string | null
           checked_in_at: string | null
           clinic_id: string
           created_at: string
@@ -298,6 +350,7 @@ export type Database = {
         Args: { _action: string; _token_id: string }
         Returns: {
           called_at: string | null
+          called_by: string | null
           checked_in_at: string | null
           clinic_id: string
           created_at: string
