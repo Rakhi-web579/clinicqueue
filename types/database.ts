@@ -75,6 +75,7 @@ export type Database = {
           id: string
           name: string
           opens_at: string
+          queue_paused: boolean
         }
         ComputedFields: never
         Insert: {
@@ -85,6 +86,7 @@ export type Database = {
           id?: string
           name: string
           opens_at?: string
+          queue_paused?: boolean
         }
         Update: {
           address?: string | null
@@ -94,6 +96,7 @@ export type Database = {
           id?: string
           name?: string
           opens_at?: string
+          queue_paused?: boolean
         }
         Relationships: []
       }
@@ -312,6 +315,25 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      doctor_set_break: {
+        Args: { _clinic_id: string; _paused: boolean }
+        Returns: {
+          address: string | null
+          closes_at: string
+          created_at: string
+          default_consult_minutes: number
+          id: string
+          name: string
+          opens_at: string
+          queue_paused: boolean
+        }
+        SetofOptions: {
+          from: "*"
+          to: "clinics"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       doctor_update_token: {
         Args: { _action: string; _notes?: string; _token_id: string }
         Returns: {
@@ -346,6 +368,30 @@ export type Database = {
       is_clinic_staff: { Args: { _clinic_id: string }; Returns: boolean }
       is_receptionist: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_patient_id: { Args: Record<PropertyKey, never>; Returns: string }
+      patient_cancel_token: {
+        Args: { _token_id: string }
+        Returns: {
+          called_at: string | null
+          called_by: string | null
+          checked_in_at: string | null
+          clinic_id: string
+          created_at: string
+          id: string
+          patient_id: string
+          queue_key: string | null
+          slot_time: string | null
+          status: Database["public"]["Enums"]["token_status"]
+          token_date: string
+          token_no: number
+          type: Database["public"]["Enums"]["token_type"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "tokens"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       reception_update_token: {
         Args: { _action: string; _token_id: string }
         Returns: {

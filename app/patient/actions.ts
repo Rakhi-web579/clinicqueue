@@ -51,3 +51,19 @@ export async function bookSlot(
   revalidatePath("/patient");
   return { success: `Slot booked. Your token number is ${data.token_no}.` };
 }
+export async function cancelToken(
+  _prev: TokenState,
+  formData: FormData
+): Promise<TokenState> {
+  const tokenId = idSchema.safeParse(formData.get("tokenId"));
+  if (!tokenId.success) return { error: "Invalid token." };
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("patient_cancel_token", {
+    _token_id: tokenId.data,
+  });
+  if (error) return { error: friendlyError(error) };
+
+  revalidatePath("/patient");
+  return { success: "Token cancelled." };
+}
