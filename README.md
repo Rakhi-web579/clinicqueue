@@ -11,14 +11,14 @@ each patient a live "your turn in ~X min" estimate on their phone.
 ## Features
 
 - [x] Database schema with Row Level Security enabled
-- [ ] Auth for three roles: patient, receptionist, doctor
-- [ ] Book a slot or take a walk-in token
-- [ ] Receptionist dashboard (check-in, no-show, cancel)
-- [ ] Doctor view (call next, start, done)
-- [ ] Live wait-time estimate from recent consultation durations
-- [ ] Realtime updates with Supabase Realtime
-- [ ] Patient visit history
-- [ ] Public "now serving" screen
+- [X] Auth for three roles: patient, receptionist, doctor
+- [X] Book a slot or take a walk-in token
+- [X] Receptionist dashboard (check-in, no-show, cancel)
+- [X] Doctor view (call next, start, done)
+- [] Live wait-time estimate from recent consultation durations
+- [] Realtime updates with Supabase Realtime
+- [] Patient visit history
+- [] Public "now serving" screen
 
 ## Tech stack
 
