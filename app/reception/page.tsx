@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth/roles";
 import { WalkInForm } from "@/components/walk-in-form";
 import { TokenActions } from "@/components/token-actions";
-import { AutoRefresh } from "@/components/auto-refresh";
+import { RealtimeRefresh } from "@/components/realtime-refresh";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -63,7 +63,7 @@ export default async function ReceptionHome() {
 
   return (
     <div className="space-y-6">
-      <AutoRefresh seconds={10} />
+     <RealtimeRefresh />
 
       <div className="grid gap-6 md:grid-cols-2">
         <div className="space-y-6">

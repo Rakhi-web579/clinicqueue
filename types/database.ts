@@ -76,6 +76,7 @@ export type Database = {
           name: string
           opens_at: string
           queue_paused: boolean
+          queue_version: number
         }
         ComputedFields: never
         Insert: {
@@ -87,6 +88,7 @@ export type Database = {
           name: string
           opens_at?: string
           queue_paused?: boolean
+          queue_version?: number
         }
         Update: {
           address?: string | null
@@ -97,6 +99,7 @@ export type Database = {
           name?: string
           opens_at?: string
           queue_paused?: boolean
+          queue_version?: number
         }
         Relationships: []
       }
@@ -330,6 +333,7 @@ export type Database = {
           name: string
           opens_at: string
           queue_paused: boolean
+          queue_version: number
         }
         SetofOptions: {
           from: "*"
