@@ -262,6 +262,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      clinic_avg_consult_minutes: {
+        Args: { p_clinic_id: string }
+        Returns: number
+      }
       create_token: {
         Args: {
           _clinic_id: string
@@ -391,6 +395,14 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      patient_queue_info: {
+        Args: { p_token_id: string }
+        Returns: {
+          avg_minutes: number
+          est_minutes: number
+          people_ahead: number
+        }[]
       }
       reception_update_token: {
         Args: { _action: string; _token_id: string }

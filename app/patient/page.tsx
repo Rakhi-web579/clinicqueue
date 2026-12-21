@@ -4,7 +4,8 @@ import { BookSlotForm } from "@/components/book-slot-form";
 import { CancelTokenButton } from "@/components/cancel-token-button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
+import { WaitEstimate } from "@/components/wait-estimate";
+import { AutoRefresh } from "@/components/auto-refresh";
 const ACTIVE = ["waiting", "called", "in_consult"];
 
 // Supabase may type a joined row as an object or as a one-item array
@@ -64,7 +65,8 @@ export default async function PatientHome() {
   const slotsByClinic = Object.fromEntries(slotEntries);
 
   return (
-    <div className="space-y-6">
+        <div className="space-y-6">
+      <AutoRefresh />
       <h2 className="text-xl font-semibold">
         Welcome, {patient?.name ?? "patient"}
       </h2>
@@ -87,7 +89,12 @@ export default async function PatientHome() {
                   </div>
                   <Badge>{t.status.replace("_", " ")}</Badge>
                 </div>
-                {t.status === "waiting" && <CancelTokenButton tokenId={t.id} />}
+                                {t.status === "waiting" && (
+                  <>
+                    <WaitEstimate tokenId={t.id} />
+                    <CancelTokenButton tokenId={t.id} />
+                  </>
+                )}
               </CardContent>
             </Card>
           ))
