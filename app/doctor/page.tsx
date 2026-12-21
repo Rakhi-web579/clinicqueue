@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth/roles";
 import { CallNextButton } from "@/components/call-next-button";
 import { ConsultControls } from "@/components/consult-controls";
-import { AutoRefresh } from "@/components/auto-refresh";
+import { RealtimeRefresh } from "@/components/realtime-refresh";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BreakToggle } from "@/components/break-toggle";
@@ -113,7 +113,7 @@ const paused = clinic?.queue_paused ?? false;
 
   return (
     <div className="space-y-6">
-      <AutoRefresh seconds={10} />
+      <RealtimeRefresh />
 <BreakToggle paused={paused} />
       <div className="grid grid-cols-3 gap-3">
         <Card>
