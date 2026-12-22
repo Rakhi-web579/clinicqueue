@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { WaitEstimate } from "@/components/wait-estimate";
 import { RealtimeRefresh } from "@/components/realtime-refresh";
-
+import Link from "next/link";
 const ACTIVE = ["waiting", "called", "in_consult"];
 
 // Supabase may type a joined row as an object or as a one-item array
@@ -68,9 +68,17 @@ export default async function PatientHome() {
   return (
         <div className="space-y-6">
           <RealtimeRefresh />
-      <h2 className="text-xl font-semibold">
-        Welcome, {patient?.name ?? "patient"}
-      </h2>
+    <div className="flex items-center justify-between">
+  <h2 className="text-xl font-semibold">
+    Welcome, {patient?.name ?? "patient"}
+  </h2>
+  <Link
+    href="/patient/history"
+    className="rounded-md border px-3 py-1.5 text-sm hover:bg-muted"
+  >
+    Visit history
+  </Link>
+</div>
 
       <section className="space-y-3">
         <h3 className="font-medium">Your tokens today</h3>
