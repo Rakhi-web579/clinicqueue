@@ -408,6 +408,7 @@ export type Database = {
           people_ahead: number
         }[]
       }
+      public_queue_board: { Args: { p_clinic_id: string }; Returns: Json }
       reception_update_token: {
         Args: { _action: string; _token_id: string }
         Returns: {
