@@ -8,7 +8,7 @@ const supabase = createClient(
 );
 
 const { error: authError } = await supabase.auth.signInWithPassword({
-  email: "reception@example.com",
+  email: "reception1@example.com",
   password: "Test@1234", // the password you set for this user
 });
 if (authError) throw authError;

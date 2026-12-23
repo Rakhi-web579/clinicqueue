@@ -151,6 +151,15 @@ _ER diagram: add an image here later (docs/er-diagram.png)._
 - Node.js (LTS) and npm
 - A free Supabase account
 
+
+## Testing
+
+```bash
+npm run test:unit   # validation tests, no database needed
+npm run test:db     # security rules, needs .env.test.local with test accounts
+npm run test:race   # concurrency scripts (token numbers, slot booking, call next)
+```
+
 ### Setup
 
 ```bash
