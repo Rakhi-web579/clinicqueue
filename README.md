@@ -239,6 +239,15 @@ supabase/          migrations
 types/             generated database types
 proxy.ts           session refresh and route protection
 ```
+## Screenshots
+
+| Patient | Reception |
+|---|---|
+| ![Patient](docs/screenshots/patient.png) | ![Reception](docs/screenshots/reception.png) |
+
+| Doctor | Now serving board |
+|---|---|
+| ![Doctor](docs/screenshots/doctor.png) | ![Display](docs/screenshots/display.png) |
 
 ## Roadmap
 
