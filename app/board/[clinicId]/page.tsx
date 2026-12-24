@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { idSchema } from "@/lib/validators/common";
 import { BoardRefresh } from "@/components/board-refresh";
-
+export const metadata = { title: "Now serving" };
 type Board = {
   clinic_name: string;
   paused: boolean;

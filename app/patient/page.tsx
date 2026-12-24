@@ -6,7 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { WaitEstimate } from "@/components/wait-estimate";
 import { RealtimeRefresh } from "@/components/realtime-refresh";
+import { StatusBadge } from "@/components/status-badge";
 import Link from "next/link";
+export const metadata = { title: "My queue" };
 const ACTIVE = ["waiting", "called", "in_consult"];
 
 // Supabase may type a joined row as an object or as a one-item array
@@ -96,7 +98,7 @@ export default async function PatientHome() {
                         : " · walk-in"}
                     </p>
                   </div>
-                  <Badge>{t.status.replace("_", " ")}</Badge>
+                  <StatusBadge status={t.status} />
                 </div>
                                 {t.status === "waiting" && (
                   <>

@@ -1,22 +1,20 @@
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-4 text-center">
+    <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 px-6 text-center">
       <h1 className="text-4xl font-bold">ClinicQueue</h1>
-      <p className="max-w-md text-muted-foreground">
-        Know your turn before you reach the clinic. Live OPD queue and
-        appointments for small clinics.
+      <p className="text-lg text-muted-foreground">
+        Skip the crowded waiting room. See your place in the clinic queue live,
+        with an estimate of when it will be your turn.
       </p>
       <div className="flex gap-3">
-        <Link
-          href="/login"
-          className="rounded-md bg-primary px-4 py-2 text-primary-foreground"
-        >
-          Log in
+        <Link href="/signup" className={buttonVariants()}>
+          Get started
         </Link>
-        <Link href="/signup" className="rounded-md border px-4 py-2">
-          Sign up
+        <Link href="/login" className={buttonVariants({ variant: "outline" })}>
+          Log in
         </Link>
       </div>
     </main>

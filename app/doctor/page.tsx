@@ -6,6 +6,8 @@ import { RealtimeRefresh } from "@/components/realtime-refresh";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BreakToggle } from "@/components/break-toggle";
+import { StatusBadge } from "@/components/status-badge";
+	export const metadata = { title: "Doctor" };
 // Supabase may type a joined row as an object or as a one-item array
 function one<T>(v: T | T[] | null | undefined): T | null {
   return Array.isArray(v) ? (v[0] ?? null) : (v ?? null);
@@ -160,7 +162,7 @@ const paused = clinic?.queue_paused ?? false;
                       .join(" · ")}
                   </p>
                 </div>
-                <Badge>{current.status.replace("_", " ")}</Badge>
+              <StatusBadge status={current.status} />
               </div>
 
               {history && history.length > 0 && (

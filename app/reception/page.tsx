@@ -5,7 +5,8 @@ import { TokenActions } from "@/components/token-actions";
 import { RealtimeRefresh } from "@/components/realtime-refresh";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
+import { StatusBadge } from "@/components/status-badge"
+export const metadata = { title: "Reception" };
 type Action = "check_in" | "no_show" | "cancel";
 
 function formatTime(iso: string) {
@@ -136,7 +137,7 @@ export default async function ReceptionHome() {
                           · {t.patient?.phone}
                         </p>
                       </div>
-                      <Badge>{t.status.replace("_", " ")}</Badge>
+                     <StatusBadge status={t.status} />
                     </div>
                     <TokenActions tokenId={t.id} actions={actionsFor(t)} />
                   </div>
